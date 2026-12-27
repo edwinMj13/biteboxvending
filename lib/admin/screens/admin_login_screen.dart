@@ -179,8 +179,8 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                 ),
                 validator: (val) =>
                     RegExp(r'^\d{4}$').hasMatch(val?.trim() ?? '')
-                        ? null
-                        : 'Enter the 4-digit OTP',
+                    ? null
+                    : 'Enter the 4-digit OTP',
               ),
               Align(
                 alignment: Alignment.centerRight,
@@ -289,22 +289,22 @@ class _BrandPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget point(IconData icon, String text) => Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(icon, color: AdminColors.primary, size: 18),
-              ),
-              const SizedBox(width: 12),
-              Text(text, style: const TextStyle(color: Colors.white70)),
-            ],
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, color: AdminColors.primary, size: 18),
           ),
-        );
+          const SizedBox(width: 12),
+          Text(text, style: const TextStyle(color: Colors.white70)),
+        ],
+      ),
+    );
 
     return Container(
       decoration: const BoxDecoration(

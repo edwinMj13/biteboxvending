@@ -37,14 +37,16 @@ class AppTheme {
 
   // Dynamic dark theme colors (Sidebar, Footer, Hero banners) to replace charcoal
   static Color darkColor(BuildContext context) {
-    final isGreenBg = Theme.of(context).scaffoldBackgroundColor == const Color(0xFFD3EFE3);
+    final isGreenBg =
+        Theme.of(context).scaffoldBackgroundColor == const Color(0xFFD3EFE3);
     return isGreenBg
         ? const Color(0xFF0A291D)
         : const Color(0xFF2C220E); // Deep Forest Green vs Deep Golden Brown
   }
 
   static Color greyColor(BuildContext context) {
-    final isGreenBg = Theme.of(context).scaffoldBackgroundColor == const Color(0xFFD3EFE3);
+    final isGreenBg =
+        Theme.of(context).scaffoldBackgroundColor == const Color(0xFFD3EFE3);
     return isGreenBg
         ? const Color(0xFF1E4839)
         : const Color(0xFF4C3E1B); // Slate-Green vs Slate-Golden
@@ -199,10 +201,7 @@ class AppTheme {
   static BoxDecoration bannerDecoration(BuildContext context) {
     return BoxDecoration(
       gradient: LinearGradient(
-        colors: [
-          primary(context),
-          primaryDark(context),
-        ],
+        colors: [primary(context), primaryDark(context)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),

@@ -44,11 +44,14 @@ class _AuthGate extends ConsumerWidget {
     if (auth.isLoading) return const _Loading();
     if (user == null) return const AdminLoginScreen();
 
-    return ref.watch(isAdminProvider).when(
+    return ref
+        .watch(isAdminProvider)
+        .when(
           loading: () => const _Loading(),
           error: (e, _) => _AccessDenied(user: user, error: e.toString()),
-          data: (isAdmin) =>
-              isAdmin ? const AdminDashboardScreen() : _AccessDenied(user: user),
+          data: (isAdmin) => isAdmin
+              ? const AdminDashboardScreen()
+              : _AccessDenied(user: user),
         );
   }
 }

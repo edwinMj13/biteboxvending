@@ -171,12 +171,12 @@ class _MachinesSectionState extends ConsumerState<MachinesSection> {
                         final columns = constraints.maxWidth >= 900
                             ? 3
                             : constraints.maxWidth >= 560
-                                ? 2
-                                : 1;
+                            ? 2
+                            : 1;
                         const spacing = 12.0;
                         final width =
                             (constraints.maxWidth - spacing * (columns - 1)) /
-                                columns;
+                            columns;
                         return Wrap(
                           spacing: spacing,
                           runSpacing: spacing,
@@ -220,17 +220,17 @@ class _MachinesSectionState extends ConsumerState<MachinesSection> {
 }
 
 Color _statusColor(MachineStatus status) => switch (status) {
-      MachineStatus.stocked => AdminColors.success,
-      MachineStatus.lowStock => AdminColors.warning,
-      MachineStatus.offline => AdminColors.danger,
-    };
+  MachineStatus.stocked => AdminColors.success,
+  MachineStatus.lowStock => AdminColors.warning,
+  MachineStatus.offline => AdminColors.danger,
+};
 
 /// One icon per status, used by the summary tiles, cards and the edit dialog.
 IconData _statusIcon(MachineStatus status) => switch (status) {
-      MachineStatus.stocked => Icons.check_circle_outline,
-      MachineStatus.lowStock => Icons.inventory_2_outlined,
-      MachineStatus.offline => Icons.build_circle_outlined,
-    };
+  MachineStatus.stocked => Icons.check_circle_outline,
+  MachineStatus.lowStock => Icons.inventory_2_outlined,
+  MachineStatus.offline => Icons.build_circle_outlined,
+};
 
 class _MachineCard extends StatelessWidget {
   final MachineLocation machine;
@@ -371,7 +371,10 @@ class _MachineDialogState extends State<_MachineDialog> {
                   decoration: const InputDecoration(
                     labelText: 'Machine name',
                     hintText: 'Enter machine name',
-                    prefixIcon: Icon(Icons.local_convenience_store_outlined, size: 20),
+                    prefixIcon: Icon(
+                      Icons.local_convenience_store_outlined,
+                      size: 20,
+                    ),
                   ),
                   validator: _required,
                 ),

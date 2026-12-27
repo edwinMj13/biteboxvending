@@ -16,8 +16,9 @@ class ScreenTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment:
-          centerText ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment: centerText
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       children: [
         Text(
           title,

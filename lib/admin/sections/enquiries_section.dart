@@ -64,8 +64,9 @@ class _EnquiriesSectionState extends ConsumerState<EnquiriesSection> {
       ),
       data: (list) {
         final weekAgo = DateTime.now().subtract(const Duration(days: 7));
-        final thisWeek =
-            list.where((e) => e.createdAt?.isAfter(weekAgo) ?? true).length;
+        final thisWeek = list
+            .where((e) => e.createdAt?.isAfter(weekAgo) ?? true)
+            .length;
         int via(EnquiryChannel c) => list.where((e) => e.channel == c).length;
         final filtered = _filter(list);
 
@@ -137,7 +138,8 @@ class _EnquiriesSectionState extends ConsumerState<EnquiriesSection> {
                     const AdminEmptyState(
                       icon: Icons.inbox_outlined,
                       title: 'No enquiries yet',
-                      message: 'Enquiries sent from the Franchise page '
+                      message:
+                          'Enquiries sent from the Franchise page '
                           'will appear here.',
                     )
                   else if (filtered.isEmpty)
@@ -160,18 +162,24 @@ class _EnquiriesSectionState extends ConsumerState<EnquiriesSection> {
 }
 
 Color _channelColor(EnquiryChannel c) => switch (c) {
-      EnquiryChannel.whatsapp => const Color(0xFF16A34A),
-      EnquiryChannel.email => const Color(0xFF2563EB),
-      EnquiryChannel.direct => AdminColors.accent,
-    };
+  EnquiryChannel.whatsapp => const Color(0xFF16A34A),
+  EnquiryChannel.email => const Color(0xFF2563EB),
+  EnquiryChannel.direct => AdminColors.accent,
+};
 
 Widget _channelLogo(EnquiryChannel c, {double size = 12}) => switch (c) {
-      EnquiryChannel.whatsapp => BrandLogo(Brand.whatsapp, size: size),
-      EnquiryChannel.email =>
-        Icon(Icons.email_outlined, size: size, color: _channelColor(c)),
-      EnquiryChannel.direct =>
-        Icon(Icons.language_rounded, size: size, color: _channelColor(c)),
-    };
+  EnquiryChannel.whatsapp => BrandLogo(Brand.whatsapp, size: size),
+  EnquiryChannel.email => Icon(
+    Icons.email_outlined,
+    size: size,
+    color: _channelColor(c),
+  ),
+  EnquiryChannel.direct => Icon(
+    Icons.language_rounded,
+    size: size,
+    color: _channelColor(c),
+  ),
+};
 
 class _EnquiryCard extends StatelessWidget {
   final FranchiseEnquiry enquiry;
@@ -286,8 +294,11 @@ class _EnquiryCard extends StatelessWidget {
             runSpacing: 8,
             children: [
               _ActionChip(
-                icon: const Icon(Icons.phone_outlined,
-                    size: 16, color: AdminColors.primaryDark),
+                icon: const Icon(
+                  Icons.phone_outlined,
+                  size: 16,
+                  color: AdminColors.primaryDark,
+                ),
                 label: e.phone,
                 url: 'tel:${e.phone.replaceAll(RegExp(r'[^\d+]'), '')}',
               ),
@@ -297,8 +308,11 @@ class _EnquiryCard extends StatelessWidget {
                 url: 'https://wa.me/$_whatsappDigits',
               ),
               _ActionChip(
-                icon: const Icon(Icons.email_outlined,
-                    size: 16, color: AdminColors.primaryDark),
+                icon: const Icon(
+                  Icons.email_outlined,
+                  size: 16,
+                  color: AdminColors.primaryDark,
+                ),
                 label: e.email,
                 url: 'mailto:${e.email}',
               ),

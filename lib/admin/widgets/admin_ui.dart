@@ -174,7 +174,9 @@ class AdminMetricTile extends StatelessWidget {
             child: SizedBox(
               width: 20,
               height: 20,
-              child: Center(child: leading ?? Icon(icon, color: color, size: 20)),
+              child: Center(
+                child: leading ?? Icon(icon, color: color, size: 20),
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -192,7 +194,10 @@ class AdminMetricTile extends StatelessWidget {
                 ),
                 Text(
                   label,
-                  style: const TextStyle(fontSize: 12, color: AdminColors.muted),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AdminColors.muted,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
@@ -220,9 +225,7 @@ class AdminMetricRow extends StatelessWidget {
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,
-          children: [
-            for (final t in tiles) SizedBox(width: width, child: t),
-          ],
+          children: [for (final t in tiles) SizedBox(width: width, child: t)],
         );
       },
     );
@@ -332,7 +335,11 @@ Future<bool> confirmAdminAction(
   return result == true;
 }
 
-void showAdminSnack(BuildContext context, String message, {bool error = false}) {
+void showAdminSnack(
+  BuildContext context,
+  String message, {
+  bool error = false,
+}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Row(

@@ -92,11 +92,16 @@ class _FindUsScreenState extends ConsumerState<FindUsScreen> {
                             physics: const NeverScrollableScrollPhysics(),
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: isDesktop ? 3 : (MediaQuery.of(context).size.width >= 600 ? 2 : 1),
-                              crossAxisSpacing: 24,
-                              mainAxisSpacing: 24,
-                              childAspectRatio: 1.3,
-                            ),
+                                  crossAxisCount: isDesktop
+                                      ? 3
+                                      : (MediaQuery.of(context).size.width >=
+                                                600
+                                            ? 2
+                                            : 1),
+                                  crossAxisSpacing: 24,
+                                  mainAxisSpacing: 24,
+                                  childAspectRatio: 1.3,
+                                ),
                             itemCount: filteredLocations.length,
                             itemBuilder: (context, index) {
                               return _buildLocationCard(
@@ -200,7 +205,10 @@ class _FindUsScreenState extends ConsumerState<FindUsScreen> {
           enabledBorder: InputBorder.none,
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppTheme.primary(context), width: 1.5),
+            borderSide: BorderSide(
+              color: AppTheme.primary(context),
+              width: 1.5,
+            ),
           ),
         ),
       ),
@@ -309,7 +317,11 @@ class _FindUsScreenState extends ConsumerState<FindUsScreen> {
       alignment: Alignment.center,
       child: Column(
         children: [
-          Icon(Icons.location_off_outlined, size: 64, color: Colors.grey.shade400),
+          Icon(
+            Icons.location_off_outlined,
+            size: 64,
+            color: Colors.grey.shade400,
+          ),
           const SizedBox(height: 16),
           Text(
             title,

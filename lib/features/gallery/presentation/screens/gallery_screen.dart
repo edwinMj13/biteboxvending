@@ -10,17 +10,20 @@ class GalleryScreen extends StatelessWidget {
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/01_teal_machine_front_view.jpg',
       title: 'Teal Machine Front View',
-      description: 'Modern vending layout offering premium snacks and beverages.',
+      description:
+          'Modern vending layout offering premium snacks and beverages.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/02_smart_vending_terminal.jpg',
       title: 'Smart Vending Terminal',
-      description: 'Sleek interface and payment display for a smooth checkout process.',
+      description:
+          'Sleek interface and payment display for a smooth checkout process.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/03_restocked_beverage_grid.jpg',
       title: 'Restocked Beverage Grid',
-      description: 'Fresh sodas, juices, and cold water ready for instant dispensing.',
+      description:
+          'Fresh sodas, juices, and cold water ready for instant dispensing.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/04_cashless_payment_terminal.jpg',
@@ -30,42 +33,50 @@ class GalleryScreen extends StatelessWidget {
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/05_bitebox_double_unit_setup.jpg',
       title: 'BiteBox Double Unit Setup',
-      description: 'Expanded capacity installation offering dual snack and drink shelves.',
+      description:
+          'Expanded capacity installation offering dual snack and drink shelves.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/06_campus_lounge_install.jpg',
       title: 'Campus Lounge Install',
-      description: 'A popular spot for college students to refuel between lectures.',
+      description:
+          'A popular spot for college students to refuel between lectures.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/07_bitebox_mini_unit.jpg',
       title: 'BiteBox Mini Unit',
-      description: 'Compact footprint design suited for tight office and corridor spaces.',
+      description:
+          'Compact footprint design suited for tight office and corridor spaces.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/08_restocking_process.jpg',
       title: 'Restocking Process',
-      description: 'Operators carefully replenishing the system with fresh, quality snacks.',
+      description:
+          'Operators carefully replenishing the system with fresh, quality snacks.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/09_digital_vending_terminal.jpg',
       title: 'Digital Vending Terminal',
-      description: 'Interactive high-contrast display panel for simple snack selection.',
+      description:
+          'Interactive high-contrast display panel for simple snack selection.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/10_tech_park_installation.jpg',
       title: 'Tech Park Installation',
-      description: 'Convenient automated retail options in Kochi Infopark corridors.',
+      description:
+          'Convenient automated retail options in Kochi Infopark corridors.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/11_lulu_cyber_tower_launch.jpg',
       title: 'Lulu Cyber Tower Launch',
-      description: 'Inaugurating a new smart vending point for corporate employees.',
+      description:
+          'Inaugurating a new smart vending point for corporate employees.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/12_corridor_vending_access.jpg',
       title: 'Corridor Vending Access',
-      description: 'Easily accessible smart snacks in high-traffic campus walkways.',
+      description:
+          'Easily accessible smart snacks in high-traffic campus walkways.',
     ),
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/13_bitebox_metro_station_install.jpg',
@@ -75,7 +86,8 @@ class GalleryScreen extends StatelessWidget {
     _GalleryImageItem(
       assetPath: 'assets/gallery_images/14_corporate_cafe_spot.jpg',
       title: 'Corporate Cafe Spot',
-      description: 'Deploying automated canteen options for late-night office work.',
+      description:
+          'Deploying automated canteen options for late-night office work.',
     ),
   ];
 
@@ -85,7 +97,10 @@ class GalleryScreen extends StatelessWidget {
       builder: (context) {
         return Dialog(
           backgroundColor: Colors.transparent,
-          insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 24,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -93,7 +108,11 @@ class GalleryScreen extends StatelessWidget {
               Align(
                 alignment: Alignment.topRight,
                 child: IconButton(
-                  icon: const Icon(Icons.close_rounded, color: Colors.white, size: 30),
+                  icon: const Icon(
+                    Icons.close_rounded,
+                    color: Colors.white,
+                    size: 30,
+                  ),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ),
@@ -104,10 +123,7 @@ class GalleryScreen extends StatelessWidget {
                   constraints: BoxConstraints(
                     maxHeight: MediaQuery.of(context).size.height * 0.55,
                   ),
-                  child: Image.asset(
-                    item.assetPath,
-                    fit: BoxFit.contain,
-                  ),
+                  child: Image.asset(item.assetPath, fit: BoxFit.contain),
                 ),
               ),
               const SizedBox(height: 16),
@@ -117,7 +133,9 @@ class GalleryScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppTheme.darkColor(context),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.12),
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,7 +325,11 @@ class GalleryScreen extends StatelessWidget {
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      Icon(Icons.zoom_in_rounded, size: 14, color: primaryColor),
+                      Icon(
+                        Icons.zoom_in_rounded,
+                        size: 14,
+                        color: primaryColor,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         'Click to view',

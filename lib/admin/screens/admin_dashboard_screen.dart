@@ -6,6 +6,7 @@ import '../../core/content/content_providers.dart';
 import '../admin_config.dart';
 import '../admin_theme.dart';
 import '../sections/contact_details_section.dart';
+import '../sections/contact_enquiries_section.dart';
 import '../sections/enquiries_section.dart';
 import '../sections/home_stats_section.dart';
 import '../sections/machines_section.dart';
@@ -48,10 +49,17 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     ),
     _AdminTab(
       'Franchise Enquiries',
-      'Enquiries',
+      'Franchise',
       'Enquiries sent from the Franchise page, newest first.',
       Icons.inbox_outlined,
       EnquiriesSection(),
+    ),
+    _AdminTab(
+      'Enquiries',
+      'Enquiries',
+      'Messages sent from the Contact Us page, newest first.',
+      Icons.mark_email_unread_outlined,
+      ContactEnquiriesSection(),
     ),
   ];
 
@@ -61,10 +69,12 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   Widget build(BuildContext context) {
     final isDesktop = MediaQuery.of(context).size.width >= 900;
     final tab = _tabs[_selectedIndex];
-    final enquiryCount =
-        ref.watch(enquiriesProvider).valueOrNull?.length ?? 0;
+    final enquiryCount = ref.watch(enquiriesProvider).valueOrNull?.length ?? 0;
 
-    final badges = {3: enquiryCount};
+    final contactEnquiryCount =
+        ref.watch(contactEnquiriesProvider).valueOrNull?.length ?? 0;
+
+    final badges = {3: enquiryCount, 4: contactEnquiryCount};
 
     final content = SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
@@ -83,7 +93,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               if (!isDesktop) ...[
                 Text(
                   tab.subtitle,
-                  style: const TextStyle(color: AdminColors.muted, fontSize: 13),
+                  style: const TextStyle(
+                    color: AdminColors.muted,
+                    fontSize: 13,
+                  ),
                 ),
                 const SizedBox(height: 16),
               ],

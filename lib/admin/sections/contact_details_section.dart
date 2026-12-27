@@ -78,7 +78,9 @@ class _ContactDetailsSectionState extends ConsumerState<ContactDetailsSection> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSaving = true);
     try {
-      await ref.read(contentRepositoryProvider).saveContact(
+      await ref
+          .read(contentRepositoryProvider)
+          .saveContact(
             ContactInfo(
               phone: _phone.text.trim(),
               whatsappNumber: _whatsapp.text.trim(),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/config/feature_flags.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,7 +50,9 @@ class FooterSection extends ConsumerWidget {
                             const SizedBox(width: 24),
                             Expanded(child: _buildLinksColumn(context)),
                             const SizedBox(width: 24),
-                            Expanded(child: _buildContactColumn(context, contact)),
+                            Expanded(
+                              child: _buildContactColumn(context, contact),
+                            ),
                           ],
                         )
                       : Column(
@@ -164,7 +167,8 @@ class FooterSection extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         _buildFooterLink(context, 'Smart Vending Solutions', '/'),
-        _buildFooterLink(context, 'Franchise Opportunities', '/franchise'),
+        if (kShowFranchise)
+          _buildFooterLink(context, 'Franchise Opportunities', '/franchise'),
         _buildFooterLink(context, 'Advertise With Us', '/advertise'),
         _buildFooterLink(context, 'Location Map Finder', '/find-us'),
       ],
@@ -203,7 +207,11 @@ class FooterSection extends ConsumerWidget {
         const SizedBox(height: 8),
         Row(
           children: [
-            Icon(Icons.phone_outlined, color: AppTheme.primary(context), size: 18),
+            Icon(
+              Icons.phone_outlined,
+              color: AppTheme.primary(context),
+              size: 18,
+            ),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
@@ -217,7 +225,11 @@ class FooterSection extends ConsumerWidget {
         const SizedBox(height: 8),
         Row(
           children: [
-            Icon(Icons.email_outlined, color: AppTheme.primary(context), size: 18),
+            Icon(
+              Icons.email_outlined,
+              color: AppTheme.primary(context),
+              size: 18,
+            ),
             const SizedBox(width: 8),
             Flexible(
               child: Text(

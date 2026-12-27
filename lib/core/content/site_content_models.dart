@@ -54,14 +54,14 @@ class ContactInfo {
   }
 
   Map<String, dynamic> toMap() => {
-        'phone': phone,
-        'whatsappNumber': whatsappNumber,
-        'email': email,
-        'franchiseEmail': franchiseEmail,
-        'address': address,
-        'instagramUrl': instagramUrl,
-        'facebookUrl': facebookUrl,
-      };
+    'phone': phone,
+    'whatsappNumber': whatsappNumber,
+    'email': email,
+    'franchiseEmail': franchiseEmail,
+    'address': address,
+    'instagramUrl': instagramUrl,
+    'facebookUrl': facebookUrl,
+  };
 }
 
 /// A single figure in the "BiteBox in Numbers" section of the home page.
@@ -74,9 +74,9 @@ class StatItem {
   const StatItem({required this.value, required this.label});
 
   factory StatItem.fromMap(Map<String, dynamic> map) => StatItem(
-        value: (map['value'] as String?) ?? '',
-        label: (map['label'] as String?) ?? '',
-      );
+    value: (map['value'] as String?) ?? '',
+    label: (map['label'] as String?) ?? '',
+  );
 
   Map<String, dynamic> toMap() => {'value': value, 'label': label};
 }
@@ -124,15 +124,15 @@ class MachineLocation {
       );
 
   Map<String, dynamic> toMap() => {
-        'name': name,
-        'district': district,
-        'address': address,
-        'landmark': landmark,
-        'status': status.name,
-      };
+    'name': name,
+    'district': district,
+    'address': address,
+    'landmark': landmark,
+    'status': status.name,
+  };
 }
 
-/// How the visitor chose to send their franchise enquiry.
+/// How the visitor chose to send their enquiry (franchise or contact).
 enum EnquiryChannel {
   whatsapp('WhatsApp'),
   email('Email'),
@@ -171,18 +171,16 @@ class FranchiseEnquiry {
 
   /// Plain-text summary used for the WhatsApp / email body.
   String toMessageText() => [
-        'New BiteBox Franchise Enquiry',
-        '',
-        'Name: $name',
-        'Email: $email',
-        'Phone: $phone',
-        'Preferred Location: $location',
-        if (message.isNotEmpty) ...['', 'Additional Information:', message],
-      ].join('\n');
+    'New BiteBox Franchise Enquiry',
+    '',
+    'Name: $name',
+    'Email: $email',
+    'Phone: $phone',
+    'Preferred Location: $location',
+    if (message.isNotEmpty) ...['', 'Additional Information:', message],
+  ].join('\n');
 
-  factory FranchiseEnquiry.fromDoc(
-    DocumentSnapshot<Map<String, dynamic>> doc,
-  ) {
+  factory FranchiseEnquiry.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final map = doc.data() ?? const {};
     return FranchiseEnquiry(
       id: doc.id,
@@ -197,14 +195,71 @@ class FranchiseEnquiry {
   }
 
   Map<String, dynamic> toMap() => {
-        'name': name,
-        'email': email,
-        'phone': phone,
-        'location': location,
-        'message': message,
-        'channel': channel.name,
-        'createdAt': FieldValue.serverTimestamp(),
-      };
+    'name': name,
+    'email': email,
+    'phone': phone,
+    'location': location,
+    'message': message,
+    'channel': channel.name,
+    'createdAt': FieldValue.serverTimestamp(),
+  };
+}
+
+/// A message submitted from the public Get In Touch (Contact Us) page.
+///
+/// Firestore: `contact_messages/{autoId}`
+class ContactEnquiry {
+  final String? id;
+  final String name;
+  final String email;
+  final String subject;
+  final String message;
+  final EnquiryChannel channel;
+  final DateTime? createdAt;
+
+  const ContactEnquiry({
+    this.id,
+    required this.name,
+    required this.email,
+    required this.subject,
+    required this.message,
+    required this.channel,
+    this.createdAt,
+  });
+
+  /// Plain-text summary used for the WhatsApp / email body.
+  String toMessageText() => [
+    'New BiteBox Contact Enquiry',
+    '',
+    'Name: $name',
+    'Email: $email',
+    'Subject: $subject',
+    '',
+    'Message:',
+    message,
+  ].join('\n');
+
+  factory ContactEnquiry.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final map = doc.data() ?? const {};
+    return ContactEnquiry(
+      id: doc.id,
+      name: (map['name'] as String?) ?? '',
+      email: (map['email'] as String?) ?? '',
+      subject: (map['subject'] as String?) ?? '',
+      message: (map['message'] as String?) ?? '',
+      channel: EnquiryChannel.fromName(map['channel'] as String?),
+      createdAt: (map['createdAt'] as Timestamp?)?.toDate(),
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+    'name': name,
+    'email': email,
+    'subject': subject,
+    'message': message,
+    'channel': channel.name,
+    'createdAt': FieldValue.serverTimestamp(),
+  };
 }
 
 /// Built-in content. The public site falls back to these values while

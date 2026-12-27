@@ -7,10 +7,13 @@ import '../../features/advertise/presentation/screens/advertise_screen.dart';
 import '../../features/find_us/presentation/screens/find_us_screen.dart';
 import '../../features/get_in_touch/presentation/screens/get_in_touch_screen.dart';
 import '../../features/gallery/presentation/screens/gallery_screen.dart';
+import '../config/feature_flags.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/',
+    redirect: (context, state) =>
+        !kShowFranchise && state.uri.path == '/franchise' ? '/' : null,
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

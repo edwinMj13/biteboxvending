@@ -1,4 +1,5 @@
 import 'dart:ui';
+import '../../../../core/config/feature_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -226,21 +227,26 @@ class MainLayoutScreen extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                children: List.generate(_tabs.length, (index) {
-                  final tab = _tabs[index];
-                  final isSelected = selectedIndex == index;
+                children:
+                    [
+                      for (var index = 0; index < _tabs.length; index++)
+                        if (kShowFranchise || index != 1) index,
+                    ].map((index) {
+                      final tab = _tabs[index];
+                      final isSelected = selectedIndex == index;
 
-                  return _NavbarMenuItem(
-                    tab: tab,
-                    isSelected: isSelected,
-                    onTap: () {
-                      navigationShell.goBranch(
-                        index,
-                        initialLocation: index == navigationShell.currentIndex,
+                      return _NavbarMenuItem(
+                        tab: tab,
+                        isSelected: isSelected,
+                        onTap: () {
+                          navigationShell.goBranch(
+                            index,
+                            initialLocation:
+                                index == navigationShell.currentIndex,
+                          );
+                        },
                       );
-                    },
-                  );
-                }),
+                    }).toList(),
               ),
             ),
           ),
@@ -395,14 +401,15 @@ class MainLayoutScreen extends ConsumerWidget {
                   isSelected: dockIndex == 1,
                   onTap: () => navigationShell.goBranch(3),
                 ),
-                _buildDockItem(
-                  context,
-                  icon: Icons.store_outlined,
-                  activeIcon: Icons.store_rounded,
-                  label: 'Franchise',
-                  isSelected: dockIndex == 2,
-                  onTap: () => navigationShell.goBranch(1),
-                ),
+                if (kShowFranchise)
+                  _buildDockItem(
+                    context,
+                    icon: Icons.store_outlined,
+                    activeIcon: Icons.store_rounded,
+                    label: 'Franchise',
+                    isSelected: dockIndex == 2,
+                    onTap: () => navigationShell.goBranch(1),
+                  ),
                 _buildDockItem(
                   context,
                   icon: Icons.menu_rounded,

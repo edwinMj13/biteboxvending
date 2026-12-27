@@ -66,8 +66,8 @@ class AdminAuthService {
           e.code == 'email-already-in-use'
               ? 'Admin account password does not match AdminConfig.'
               : e.code == 'operation-not-allowed'
-                  ? 'Enable Email/Password sign-in in the Firebase console.'
-                  : (e.message ?? 'Login failed (${e.code})'),
+              ? 'Enable Email/Password sign-in in the Firebase console.'
+              : (e.message ?? 'Login failed (${e.code})'),
         );
       }
     }

@@ -240,17 +240,20 @@ class AdvertiseScreen extends StatelessWidget {
       _BenefitData(
         value: '100%',
         title: 'Captive Gaze',
-        desc: 'Customers look directly at the machine while selecting and purchasing.',
+        desc:
+            'Customers look directly at the machine while selecting and purchasing.',
       ),
       _BenefitData(
         value: '5K+',
         title: 'Impressions/Day',
-        desc: 'Continuous exposure from passersby and regular campus/office visitors.',
+        desc:
+            'Continuous exposure from passersby and regular campus/office visitors.',
       ),
       _BenefitData(
         value: '80%',
         title: 'Repeat Visits',
-        desc: 'Snack purchases create habitual interaction pathways for your brand.',
+        desc:
+            'Snack purchases create habitual interaction pathways for your brand.',
       ),
     ];
 

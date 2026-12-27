@@ -32,10 +32,9 @@ class _HomeStatsSectionState extends ConsumerState<HomeStatsSection> {
   }
 
   List<StatItem> get _currentStats => _rows
-      .map((r) => StatItem(
-            value: r.value.text.trim(),
-            label: r.label.text.trim(),
-          ))
+      .map(
+        (r) => StatItem(value: r.value.text.trim(), label: r.label.text.trim()),
+      )
       .where((s) => s.value.isNotEmpty || s.label.isNotEmpty)
       .toList();
 
@@ -52,9 +51,9 @@ class _HomeStatsSectionState extends ConsumerState<HomeStatsSection> {
   }
 
   void _move(int from, int to) => setState(() {
-        final row = _rows.removeAt(from);
-        _rows.insert(to, row);
-      });
+    final row = _rows.removeAt(from);
+    _rows.insert(to, row);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -100,8 +99,7 @@ class _HomeStatsSectionState extends ConsumerState<HomeStatsSection> {
                   title: 'No numbers yet',
                   message: 'Click "Add" to create the first figure.',
                 ),
-              for (var i = 0; i < _rows.length; i++)
-                _buildRow(i),
+              for (var i = 0; i < _rows.length; i++) _buildRow(i),
               const SizedBox(height: 8),
               Align(
                 alignment: Alignment.centerRight,
@@ -223,7 +221,6 @@ class _HomeStatsSectionState extends ConsumerState<HomeStatsSection> {
   }
 }
 
-
 /// Mirrors the dark "BiteBox in Numbers" banner on the public home page.
 class _StatsPreview extends StatelessWidget {
   final List<StatItem> stats;
@@ -317,8 +314,8 @@ class _StatRow {
   final TextEditingController label;
 
   _StatRow(StatItem item)
-      : value = TextEditingController(text: item.value),
-        label = TextEditingController(text: item.label);
+    : value = TextEditingController(text: item.value),
+      label = TextEditingController(text: item.label);
 
   void dispose() {
     value.dispose();

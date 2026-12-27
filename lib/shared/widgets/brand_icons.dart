@@ -12,26 +12,26 @@ enum Brand {
   const Brand(this.label, this.color);
 
   FaIconData get icon => switch (this) {
-        Brand.whatsapp => FontAwesomeIcons.whatsapp,
-        Brand.instagram => FontAwesomeIcons.instagram,
-        Brand.facebook => FontAwesomeIcons.facebook,
-      };
+    Brand.whatsapp => FontAwesomeIcons.whatsapp,
+    Brand.instagram => FontAwesomeIcons.instagram,
+    Brand.facebook => FontAwesomeIcons.facebook,
+  };
 
   /// Background used for filled buttons (Instagram uses its gradient).
   Gradient get gradient => switch (this) {
-        Brand.instagram => const LinearGradient(
-            colors: [
-              Color(0xFFFEDA75),
-              Color(0xFFFA7E1E),
-              Color(0xFFD62976),
-              Color(0xFF962FBF),
-              Color(0xFF4F5BD5),
-            ],
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-          ),
-        _ => LinearGradient(colors: [color, color]),
-      };
+    Brand.instagram => const LinearGradient(
+      colors: [
+        Color(0xFFFEDA75),
+        Color(0xFFFA7E1E),
+        Color(0xFFD62976),
+        Color(0xFF962FBF),
+        Color(0xFF4F5BD5),
+      ],
+      begin: Alignment.bottomLeft,
+      end: Alignment.topRight,
+    ),
+    _ => LinearGradient(colors: [color, color]),
+  };
 }
 
 /// Official brand logo. Leave [color] null for the brand's own colours.

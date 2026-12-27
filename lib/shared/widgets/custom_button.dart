@@ -31,11 +31,15 @@ class _CustomButtonState extends State<CustomButton> {
     final isEnabled = widget.onPressed != null && !widget.isLoading;
 
     final primaryBgColor = isEnabled
-        ? (_isHovered ? AppTheme.primaryDark(context) : AppTheme.primary(context))
+        ? (_isHovered
+              ? AppTheme.primaryDark(context)
+              : AppTheme.primary(context))
         : Colors.grey.shade400;
 
     final secondaryBorderColor = isEnabled
-        ? (_isHovered ? AppTheme.primaryDark(context) : AppTheme.primary(context))
+        ? (_isHovered
+              ? AppTheme.primaryDark(context)
+              : AppTheme.primary(context))
         : Colors.grey.shade400;
 
     final Widget content = Row(
@@ -67,7 +71,9 @@ class _CustomButtonState extends State<CustomButton> {
           style: TextStyle(
             color: widget.isPrimary
                 ? Colors.white
-                : (isEnabled ? AppTheme.primary(context) : Colors.grey.shade500),
+                : (isEnabled
+                      ? AppTheme.primary(context)
+                      : Colors.grey.shade500),
             fontWeight: FontWeight.bold,
             fontSize: 16,
           ),

@@ -1,4 +1,5 @@
 import 'dart:ui';
+import '../../../../core/config/feature_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -53,9 +54,7 @@ class HomeScreen extends ConsumerWidget {
 
     return Container(
       width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppTheme.darkColor(context),
-      ),
+      decoration: BoxDecoration(color: AppTheme.darkColor(context)),
       child: Stack(
         clipBehavior: Clip.antiAlias,
         children: [
@@ -141,7 +140,9 @@ class HomeScreen extends ConsumerWidget {
     bool isWide,
   ) {
     return Column(
-      crossAxisAlignment: isWide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      crossAxisAlignment: isWide
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
         // Container(
@@ -201,13 +202,14 @@ class HomeScreen extends ConsumerWidget {
                 context.go('/find-us');
               },
             ),
-            CustomButton(
-              text: 'Partner with Us',
-              isPrimary: false,
-              onPressed: () {
-                context.go('/franchise');
-              },
-            ),
+            if (kShowFranchise)
+              CustomButton(
+                text: 'Partner with Us',
+                isPrimary: false,
+                onPressed: () {
+                  context.go('/franchise');
+                },
+              ),
           ],
         ),
       ],
@@ -278,20 +280,29 @@ class HomeScreen extends ConsumerWidget {
                           final feature = features[index];
                           return Container(
                             width: 250,
-                            margin: const EdgeInsets.only(right: 16, bottom: 8, top: 8),
-                            decoration: AppTheme.cardDecoration(context).copyWith(
-                              border: Border.all(
-                                color: AppTheme.primary(context).withValues(alpha: 0.18),
-                                width: 1.5,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppTheme.primary(context).withValues(alpha: 0.05),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
+                            margin: const EdgeInsets.only(
+                              right: 16,
+                              bottom: 8,
+                              top: 8,
                             ),
+                            decoration: AppTheme.cardDecoration(context)
+                                .copyWith(
+                                  border: Border.all(
+                                    color: AppTheme.primary(
+                                      context,
+                                    ).withValues(alpha: 0.18),
+                                    width: 1.5,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppTheme.primary(
+                                        context,
+                                      ).withValues(alpha: 0.05),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
                             child: Padding(
                               padding: const EdgeInsets.all(20.0),
                               child: Column(
@@ -300,7 +311,9 @@ class HomeScreen extends ConsumerWidget {
                                   Container(
                                     padding: const EdgeInsets.all(10),
                                     decoration: BoxDecoration(
-                                      color: AppTheme.primary(context).withValues(alpha: 0.1),
+                                      color: AppTheme.primary(
+                                        context,
+                                      ).withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Icon(
@@ -340,18 +353,23 @@ class HomeScreen extends ConsumerWidget {
                     )
                   : LayoutBuilder(
                       builder: (context, gridConstraints) {
-                        final crossCount = gridConstraints.maxWidth >= 1000 ? 4 : 2;
-                        final aspect = gridConstraints.maxWidth >= 1000 ? 0.8 : 1.0;
+                        final crossCount = gridConstraints.maxWidth >= 1000
+                            ? 4
+                            : 2;
+                        final aspect = gridConstraints.maxWidth >= 1000
+                            ? 0.8
+                            : 1.0;
 
                         return GridView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: crossCount,
-                            crossAxisSpacing: 24,
-                            mainAxisSpacing: 24,
-                            childAspectRatio: aspect,
-                          ),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: crossCount,
+                                crossAxisSpacing: 24,
+                                mainAxisSpacing: 24,
+                                childAspectRatio: aspect,
+                              ),
                           itemCount: features.length,
                           itemBuilder: (context, index) {
                             final feature = features[index];
@@ -365,7 +383,9 @@ class HomeScreen extends ConsumerWidget {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color: AppTheme.primary(context).withValues(alpha: 0.1),
+                                        color: AppTheme.primary(
+                                          context,
+                                        ).withValues(alpha: 0.1),
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Icon(
@@ -467,7 +487,9 @@ class HomeScreen extends ConsumerWidget {
                                     shape: BoxShape.circle,
                                     boxShadow: [
                                       BoxShadow(
-                                        color: AppTheme.primary(context).withValues(alpha: 0.35),
+                                        color: AppTheme.primary(
+                                          context,
+                                        ).withValues(alpha: 0.35),
                                         blurRadius: 8,
                                       ),
                                     ],
@@ -505,12 +527,17 @@ class HomeScreen extends ConsumerWidget {
                               child: Container(
                                 margin: const EdgeInsets.only(bottom: 24),
                                 padding: const EdgeInsets.all(16),
-                                decoration: AppTheme.accentCardDecoration(context).copyWith(
-                                  border: Border.all(
-                                    color: AppTheme.secondary(context).withValues(alpha: 0.4),
-                                    width: 1.2,
-                                  ),
-                                ),
+                                decoration:
+                                    AppTheme.accentCardDecoration(
+                                      context,
+                                    ).copyWith(
+                                      border: Border.all(
+                                        color: AppTheme.secondary(
+                                          context,
+                                        ).withValues(alpha: 0.4),
+                                        width: 1.2,
+                                      ),
+                                    ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -550,7 +577,9 @@ class HomeScreen extends ConsumerWidget {
                               width: isWide ? 300 : double.infinity,
                               margin: EdgeInsets.only(bottom: isWide ? 0 : 24),
                               padding: const EdgeInsets.all(24),
-                              decoration: AppTheme.accentCardDecoration(context),
+                              decoration: AppTheme.accentCardDecoration(
+                                context,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -600,7 +629,6 @@ class HomeScreen extends ConsumerWidget {
     bool isDesktop,
     List<StatItem> stats,
   ) {
-
     return Container(
       decoration: AppTheme.bannerDecoration(context),
       padding: EdgeInsets.symmetric(
@@ -643,12 +671,13 @@ class HomeScreen extends ConsumerWidget {
                   ? GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                        childAspectRatio: 1.35,
-                      ),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 16,
+                            mainAxisSpacing: 16,
+                            childAspectRatio: 1.35,
+                          ),
                       itemCount: stats.length,
                       itemBuilder: (context, index) {
                         final stat = stats[index];
@@ -733,7 +762,8 @@ class InteractiveVendingMockup extends StatefulWidget {
   const InteractiveVendingMockup({super.key, required this.isWide});
 
   @override
-  State<InteractiveVendingMockup> createState() => _InteractiveVendingMockupState();
+  State<InteractiveVendingMockup> createState() =>
+      _InteractiveVendingMockupState();
 }
 
 class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
@@ -742,10 +772,22 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
   bool _isDispensing = false;
 
   final List<Map<String, dynamic>> _mockSnacks = [
-    {'name': 'Chilled Pepsi', 'price': '₹40', 'icon': Icons.local_drink_rounded},
+    {
+      'name': 'Chilled Pepsi',
+      'price': '₹40',
+      'icon': Icons.local_drink_rounded,
+    },
     {'name': 'Choco Cookies', 'price': '₹30', 'icon': Icons.cookie_rounded},
-    {'name': 'Mango Nectar', 'price': '₹35', 'icon': Icons.local_drink_outlined},
-    {'name': 'Salted Chips', 'price': '₹20', 'icon': Icons.lunch_dining_rounded},
+    {
+      'name': 'Mango Nectar',
+      'price': '₹35',
+      'icon': Icons.local_drink_outlined,
+    },
+    {
+      'name': 'Salted Chips',
+      'price': '₹20',
+      'icon': Icons.lunch_dining_rounded,
+    },
     {'name': 'Mineral Water', 'price': '₹20', 'icon': Icons.water_drop_rounded},
     {'name': 'Swiss Bar', 'price': '₹45', 'icon': Icons.brightness_7_rounded},
   ];
@@ -803,12 +845,16 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
               color: const Color(0xFF0F172A).withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(
-                color: _selectedIndex >= 0 ? primaryColor.withValues(alpha: 0.6) : Colors.white.withValues(alpha: 0.15),
+                color: _selectedIndex >= 0
+                    ? primaryColor.withValues(alpha: 0.6)
+                    : Colors.white.withValues(alpha: 0.15),
                 width: 2,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: _selectedIndex >= 0 ? primaryColor.withValues(alpha: 0.3) : Colors.black.withValues(alpha: 0.4),
+                  color: _selectedIndex >= 0
+                      ? primaryColor.withValues(alpha: 0.3)
+                      : Colors.black.withValues(alpha: 0.4),
                   blurRadius: 20,
                   offset: const Offset(0, 8),
                 ),
@@ -819,7 +865,10 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 8,
+                    horizontal: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.black,
                     borderRadius: BorderRadius.circular(10),
@@ -834,7 +883,9 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                         width: 8,
                         height: 8,
                         decoration: BoxDecoration(
-                          color: _isDispensing ? Colors.orangeAccent : Colors.greenAccent,
+                          color: _isDispensing
+                              ? Colors.orangeAccent
+                              : Colors.greenAccent,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -844,12 +895,14 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                           _isDispensing
                               ? 'DISPENSING ITEM...'
                               : (_selectedIndex >= 0
-                                  ? 'SCAN QR & PAY'
-                                  : 'READY: BITEBOX 24/7'),
+                                    ? 'SCAN QR & PAY'
+                                    : 'READY: BITEBOX 24/7'),
                           style: TextStyle(
                             color: _isDispensing
                                 ? Colors.orangeAccent
-                                : (_selectedIndex >= 0 ? accentColor : Colors.greenAccent),
+                                : (_selectedIndex >= 0
+                                      ? accentColor
+                                      : Colors.greenAccent),
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                             fontFamily: 'monospace',
@@ -870,12 +923,13 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                     padding: const EdgeInsets.all(6),
                     child: GridView.builder(
                       physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 6,
-                        mainAxisSpacing: 6,
-                        childAspectRatio: 0.82,
-                      ),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            crossAxisSpacing: 6,
+                            mainAxisSpacing: 6,
+                            childAspectRatio: 0.82,
+                          ),
                       itemCount: _mockSnacks.length,
                       itemBuilder: (context, index) {
                         final snack = _mockSnacks[index];
@@ -891,15 +945,20 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                                   : Colors.white.withValues(alpha: 0.05),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                  color: isItemSelect ? primaryColor : Colors.transparent,
-                                  width: 1.5),
+                                color: isItemSelect
+                                    ? primaryColor
+                                    : Colors.transparent,
+                                width: 1.5,
+                              ),
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
                                   snack['icon'] as IconData,
-                                  color: isItemSelect ? accentColor : Colors.white70,
+                                  color: isItemSelect
+                                      ? accentColor
+                                      : Colors.white70,
                                   size: widget.isWide ? 22 : 18,
                                 ),
                                 const SizedBox(height: 4),
@@ -945,7 +1004,9 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                                   : primaryColor.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: _isDispensing ? Colors.orangeAccent : primaryColor,
+                                color: _isDispensing
+                                    ? Colors.orangeAccent
+                                    : primaryColor,
                               ),
                             ),
                             child: Row(
@@ -959,18 +1020,25 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                                   ),
                                   padding: const EdgeInsets.all(4),
                                   child: Icon(
-                                    _isDispensing ? Icons.check_circle_rounded : Icons.qr_code_2_rounded,
-                                    color: _isDispensing ? Colors.green : Colors.black,
+                                    _isDispensing
+                                        ? Icons.check_circle_rounded
+                                        : Icons.qr_code_2_rounded,
+                                    color: _isDispensing
+                                        ? Colors.green
+                                        : Colors.black,
                                     size: 36,
                                   ),
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        _isDispensing ? 'SUCCESS!' : _mockSnacks[_selectedIndex]['name'],
+                                        _isDispensing
+                                            ? 'SUCCESS!'
+                                            : _mockSnacks[_selectedIndex]['name'],
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontWeight: FontWeight.bold,
@@ -979,9 +1047,13 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        _isDispensing ? 'Dispensing treat...' : 'Click QR to simulate pay',
+                                        _isDispensing
+                                            ? 'Dispensing treat...'
+                                            : 'Click QR to simulate pay',
                                         style: TextStyle(
-                                          color: _isDispensing ? Colors.orangeAccent : Colors.white70,
+                                          color: _isDispensing
+                                              ? Colors.orangeAccent
+                                              : Colors.white70,
                                           fontSize: 8,
                                         ),
                                       ),
@@ -993,7 +1065,10 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                           ),
                         )
                       : Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 10,
+                            horizontal: 12,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.05),
                             borderRadius: BorderRadius.circular(12),
@@ -1001,18 +1076,24 @@ class _InteractiveVendingMockupState extends State<InteractiveVendingMockup> {
                           child: const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.touch_app_rounded, color: Colors.white60, size: 14),
+                              Icon(
+                                Icons.touch_app_rounded,
+                                color: Colors.white60,
+                                size: 14,
+                              ),
                               SizedBox(width: 6),
-                              Flexible(child: Text(
-                                'TAP AN ITEM TO VEND',
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 8,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 0.5,
+                              Flexible(
+                                child: Text(
+                                  'TAP AN ITEM TO VEND',
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 8,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 0.5,
+                                  ),
                                 ),
-                              )),
+                              ),
                             ],
                           ),
                         ),

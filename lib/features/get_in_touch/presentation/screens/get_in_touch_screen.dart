@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/content/content_providers.dart';
+import '../../../../core/content/site_content_models.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/custom_button.dart';
 import '../../../../shared/widgets/custom_text_field.dart';
 import '../../../../shared/widgets/footer_section.dart';
 import '../../../../shared/widgets/screen_title.dart';
 import '../../../../shared/widgets/brand_icons.dart';
+import '../../../../shared/widgets/enquiry_channel_picker.dart';
 import '../../../../shared/validators/form_validators.dart';
 
 class GetInTouchScreen extends ConsumerStatefulWidget {
@@ -52,63 +54,98 @@ class _GetInTouchScreenState extends ConsumerState<GetInTouchScreen> {
         .join('&');
   }
 
-  void _submitForm() async {
-    if (_formKey.currentState!.validate()) {
-      setState(() {
-        _isSubmitting = true;
-      });
+  EnquiryChannel _sentVia = EnquiryChannel.direct;
 
-      try {
-        final name = _nameController.text.trim();
-        final email = _emailController.text.trim();
-        final subject = _subjectController.text.trim();
-        final message = _messageController.text.trim();
+  Future<void> _submitForm() async {
+    if (!_formKey.currentState!.validate()) return;
+    final channel = await showEnquiryChannelPicker(context);
+    if (channel == null) return;
+    await _sendEnquiry(channel);
+  }
 
-        final Uri emailLaunchUri = Uri(
+  Future<void> _sendEnquiry(EnquiryChannel channel) async {
+    setState(() => _isSubmitting = true);
+
+    final contact = ref.read(contactProvider);
+    final enquiry = ContactEnquiry(
+      name: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+      subject: _subjectController.text.trim(),
+      message: _messageController.text.trim(),
+      channel: channel,
+    );
+
+    // Open WhatsApp / email first, while the browser still treats this as
+    // a user action (pop-up blockers reject delayed window opens).
+    var launched = true;
+    if (channel == EnquiryChannel.whatsapp) {
+      launched = await _tryLaunch(
+        Uri.parse(contact.whatsappUrl(enquiry.toMessageText())),
+      );
+    } else if (channel == EnquiryChannel.email) {
+      launched = await _tryLaunch(
+        Uri(
           scheme: 'mailto',
-          path: ref.read(contactProvider).email,
-          query: _encodeQueryParameters(<String, String>{
-            'subject': subject.isNotEmpty
-                ? subject
-                : 'BiteBox Enquiry from $name',
-            'body': 'Name: $name\nEmail: $email\n\nMessage:\n$message',
+          path: contact.email,
+          query: _encodeQueryParameters({
+            'subject': enquiry.subject.isNotEmpty
+                ? enquiry.subject
+                : 'BiteBox Enquiry from ${enquiry.name}',
+            'body': enquiry.toMessageText(),
           }),
-        );
+        ),
+      );
+    }
 
-        if (await canLaunchUrl(emailLaunchUri)) {
-          await launchUrl(emailLaunchUri, mode: LaunchMode.externalApplication);
-        } else {
-          throw Exception('No email app found to send the email.');
-        }
+    // Always store the enquiry so it shows up in the admin portal.
+    var saved = true;
+    try {
+      await ref
+          .read(contentRepositoryProvider)
+          .submitContactEnquiry(enquiry)
+          .timeout(const Duration(seconds: 10));
+    } catch (_) {
+      saved = false;
+    }
 
-        if (mounted) {
-          setState(() {
-            _isSubmitting = false;
-            _submitSuccess = true;
-          });
+    if (!mounted) return;
+    setState(() => _isSubmitting = false);
 
-          Future.delayed(const Duration(seconds: 4), () {
-            if (mounted) {
-              setState(() {
-                _submitSuccess = false;
-              });
-              _nameController.clear();
-              _emailController.clear();
-              _subjectController.clear();
-              _messageController.clear();
-            }
-          });
-        }
-      } catch (e) {
-        if (mounted) {
-          setState(() {
-            _isSubmitting = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Could not open email app: $e')),
-          );
-        }
+    final succeeded = channel == EnquiryChannel.direct ? saved : launched;
+    if (!succeeded) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            channel == EnquiryChannel.direct
+                ? 'Could not submit your message. Please try WhatsApp or Email.'
+                : 'Could not open ${channel.label}. Please try another option.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    setState(() {
+      _sentVia = channel;
+      _submitSuccess = true;
+    });
+
+    Future.delayed(const Duration(seconds: 4), () {
+      if (mounted) {
+        setState(() => _submitSuccess = false);
+        _nameController.clear();
+        _emailController.clear();
+        _subjectController.clear();
+        _messageController.clear();
       }
+    });
+  }
+
+  Future<bool> _tryLaunch(Uri uri) async {
+    try {
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      return false;
     }
   }
 
@@ -220,7 +257,9 @@ class _GetInTouchScreenState extends ConsumerState<GetInTouchScreen> {
                       child: Container(
                         decoration: AppTheme.cardDecoration(context).copyWith(
                           border: Border.all(
-                            color: AppTheme.primary(context).withValues(alpha: 0.18),
+                            color: AppTheme.primary(
+                              context,
+                            ).withValues(alpha: 0.18),
                             width: 1.5,
                           ),
                           boxShadow: [
@@ -266,10 +305,14 @@ class _GetInTouchScreenState extends ConsumerState<GetInTouchScreen> {
                                         hint: 'Enter your name',
                                         prefixIcon: Icons.person_outline,
                                         validator: FormValidators.name,
-                                        inputFormatters: FormValidators.nameFormatters,
-                                        textCapitalization: TextCapitalization.words,
+                                        inputFormatters:
+                                            FormValidators.nameFormatters,
+                                        textCapitalization:
+                                            TextCapitalization.words,
                                         textInputAction: TextInputAction.next,
-                                        autofillHints: const [AutofillHints.name],
+                                        autofillHints: const [
+                                          AutofillHints.name,
+                                        ],
                                       ),
                                       const SizedBox(height: 16),
                                       CustomTextField(
@@ -280,9 +323,12 @@ class _GetInTouchScreenState extends ConsumerState<GetInTouchScreen> {
                                         keyboardType:
                                             TextInputType.emailAddress,
                                         validator: FormValidators.email,
-                                        inputFormatters: FormValidators.emailFormatters,
+                                        inputFormatters:
+                                            FormValidators.emailFormatters,
                                         textInputAction: TextInputAction.next,
-                                        autofillHints: const [AutofillHints.email],
+                                        autofillHints: const [
+                                          AutofillHints.email,
+                                        ],
                                       ),
                                       const SizedBox(height: 16),
                                       CustomTextField(
@@ -291,13 +337,15 @@ class _GetInTouchScreenState extends ConsumerState<GetInTouchScreen> {
                                         hint: 'Enter subject of message',
                                         prefixIcon: Icons.topic_outlined,
                                         validator: FormValidators.text(
-                                          emptyMessage: 'Please enter a subject',
+                                          emptyMessage:
+                                              'Please enter a subject',
                                           fieldName: 'Subject',
                                           min: 3,
                                           max: FormValidators.subjectMax,
                                         ),
                                         maxLength: FormValidators.subjectMax,
-                                        textCapitalization: TextCapitalization.sentences,
+                                        textCapitalization:
+                                            TextCapitalization.sentences,
                                         textInputAction: TextInputAction.next,
                                       ),
                                       const SizedBox(height: 16),
@@ -309,9 +357,11 @@ class _GetInTouchScreenState extends ConsumerState<GetInTouchScreen> {
                                         prefixIcon: Icons.chat_outlined,
                                         maxLines: 4,
                                         maxLength: FormValidators.messageMax,
-                                        textCapitalization: TextCapitalization.sentences,
+                                        textCapitalization:
+                                            TextCapitalization.sentences,
                                         validator: FormValidators.text(
-                                          emptyMessage: 'Please enter a message',
+                                          emptyMessage:
+                                              'Please enter a message',
                                           fieldName: 'Message',
                                           min: 10,
                                           max: FormValidators.messageMax,
@@ -395,7 +445,10 @@ class _GetInTouchScreenState extends ConsumerState<GetInTouchScreen> {
       padding: const EdgeInsets.only(bottom: 16.0),
       child: Container(
         decoration: AppTheme.cardDecoration(context).copyWith(
-          border: Border.all(color: primaryColor.withValues(alpha: 0.12), width: 1.2),
+          border: Border.all(
+            color: primaryColor.withValues(alpha: 0.12),
+            width: 1.2,
+          ),
         ),
         child: InkWell(
           onTap: onTap,
@@ -475,8 +528,10 @@ class _GetInTouchScreenState extends ConsumerState<GetInTouchScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        const Text(
-          'Thank you for contacting BiteBox 24/7. We will get in touch with you shortly.',
+        Text(
+          _sentVia == EnquiryChannel.direct
+              ? 'Thank you for contacting BiteBox 24/7. We will get in touch with you shortly.'
+              : 'Thank you! Please press send in ${_sentVia.label} to deliver your message. We will get in touch with you shortly.',
           style: TextStyle(color: Colors.black54, height: 1.4),
           textAlign: TextAlign.center,
         ),

@@ -73,7 +73,8 @@ class DefaultFirebaseOptions {
     projectId: 'chatapp-ad94d',
     databaseURL: 'https://chatapp-ad94d-default-rtdb.firebaseio.com',
     storageBucket: 'chatapp-ad94d.appspot.com',
-    iosClientId: '929015066105-gdpaqofq8j9a626uiurv3fp41huhcjv2.apps.googleusercontent.com',
+    iosClientId:
+        '929015066105-gdpaqofq8j9a626uiurv3fp41huhcjv2.apps.googleusercontent.com',
     iosBundleId: 'com.edwin.biteboxJubinProj',
   );
 }

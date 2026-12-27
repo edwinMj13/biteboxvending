@@ -32,6 +32,16 @@
   <!-- Favicon (generated from assets/icons/app_icon.png) -->
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
 
+  <!-- Start connecting early to the servers the app needs on first load:
+       Flutter's rendering engine and Firebase SDK (gstatic), the Roboto
+       font (fonts.gstatic) and the Firestore / Auth APIs. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
+  <!-- Download the app code alongside the rendering engine, not after it. -->
+  <link rel="preload" href="main.dart.js" as="script">
+
   <title>BiteBox 24/7 Vending</title>
   <link rel="manifest" href="manifest.json">
 
@@ -76,22 +86,9 @@
     #bb-loader.bb-slow .bb-btn, #bb-loader.bb-failed .bb-btn { display: inline-block; }
     #bb-loader.bb-failed .bb-bar { display: none; }
 
-    /* ---- "New version available" prompt ---- */
-    #bb-update {
-      position: fixed; left: 50%; bottom: 24px; z-index: 10000;
-      transform: translate(-50%, 140%); transition: transform .3s ease;
-      display: flex; align-items: center; gap: 14px;
-      max-width: calc(100% - 32px); box-sizing: border-box;
-      padding: 10px 10px 10px 18px; border-radius: 999px;
-      background: #0A291D; color: #E6F4EE; border: 1px solid rgba(16, 185, 129, .5);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px;
-    }
-    #bb-update.bb-show { transform: translate(-50%, 0); }
-
     @media (prefers-reduced-motion: reduce) {
       .bb-bar::after { animation-duration: 3s; }
-      #bb-loader, #bb-update { transition: none; }
+      #bb-loader { transition: none; }
     }
   </style>
 </head>
@@ -101,11 +98,6 @@
     <div class="bb-brand"><span class="bb-badge">BITEBOX</span><span class="bb-247">24/7</span></div>
     <div class="bb-bar" aria-hidden="true"></div>
     <p class="bb-msg" id="bb-msg">Loading…</p>
-    <button class="bb-btn" type="button" onclick="bbReload()">Reload</button>
-  </div>
-
-  <div id="bb-update" role="alert" hidden>
-    <span>A new version of BiteBox is available.</span>
     <button class="bb-btn" type="button" onclick="bbReload()">Reload</button>
   </div>
 
@@ -136,7 +128,6 @@
         started = true;
         loader.classList.add('bb-hide');
         setTimeout(function () { loader.remove(); }, 400);
-        startUpdateChecks();
       });
 
       // Slow network: offer a reload after 12s.
@@ -181,42 +172,6 @@
         }).catch(function () { /* ignore */ });
       }
 
-      // ---- Detect a new deploy while the tab stays open ----
-      // main.dart.js changes on every build, so its ETag / Last-Modified
-      // tells us when a newer version is live.
-      var currentStamp = null;
-      var promptShown = false;
-
-      function fetchStamp() {
-        return fetch('main.dart.js', { method: 'HEAD', cache: 'no-store' })
-          .then(function (r) {
-            if (!r.ok) return null;
-            return r.headers.get('etag') || r.headers.get('last-modified');
-          })
-          .catch(function () { return null; });
-      }
-
-      function checkForUpdate() {
-        if (promptShown || document.visibilityState !== 'visible') return;
-        fetchStamp().then(function (stamp) {
-          if (!stamp) return;
-          if (currentStamp === null) { currentStamp = stamp; return; }
-          if (stamp !== currentStamp) showUpdatePrompt();
-        });
-      }
-
-      function showUpdatePrompt() {
-        promptShown = true;
-        var bar = document.getElementById('bb-update');
-        bar.hidden = false;
-        requestAnimationFrame(function () { bar.classList.add('bb-show'); });
-      }
-
-      function startUpdateChecks() {
-        checkForUpdate();
-        setInterval(checkForUpdate, 5 * 60 * 1000);
-        document.addEventListener('visibilitychange', checkForUpdate);
-      }
     })();
   </script>
 
